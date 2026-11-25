@@ -272,9 +272,14 @@ write(top, html)
 # ---- sitemap -------------------------------------------------------------------
 sm = ROOT / "sitemap.xml"
 xml = sm.read_text(encoding="utf-8")
+# lastmod is when the English page went up ("en"), not the Japanese date shown on the post:
+# a September lastmod on a page Google first saw in November reads as old news.
+def live(p):
+    return p.get("en", p["date"])
+dates = [(p["url"], live(p)) for p in POSTS] + [(u, max(live(p) for p in POSTS)) for u in cat_pages]
+for u, d in dates:
+    xml = re.sub(rf"(<loc>{re.escape(BASE + u)}</loc><lastmod>)[^<]*(</lastmod>)", rf"\g<1>{d}\g<2>", xml)
 add = [f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
-       for u, d in [(p["url"], p["date"]) for p in POSTS] + [(u, POSTS[0]["date"]) for u in cat_pages]
-       if f"<loc>{BASE}{u}</loc>" not in xml]
-if add:
-    write(sm, xml.replace("</urlset>", "".join(add) + "</urlset>"))
+       for u, d in dates if f"<loc>{BASE}{u}</loc>" not in xml]
+write(sm, xml.replace("</urlset>", "".join(add) + "</urlset>"))
 print("done:", len(POSTS), "posts,", len(cat_pages), "category pages:", ", ".join(cat_pages))
