@@ -254,10 +254,10 @@ if "<!-- blog:start -->" in html:
                          f'<b>{escape(q["title"])}</b></a>')
         first = False
         secs.append(f'<section class="hs" aria-labelledby="hs-{c}">' + NL +
-                    f'    <h2 id="hs-{c}"><a href="/blog/{c}/">{escape(meta["name"])}</a></h2>' + NL +
+                    (f'    <h2 id="hs-{c}"><a href="/blog/{c}/">{escape(meta["name"])}</a></h2>' if has_page(c) else f'    <h2 id="hs-{c}">{escape(meta["name"])}</h2>') + NL +
                     f'    <p class="hs-lede">{escape(meta["lede"])}</p>' + NL +
                     '    <div class="hcards">' + NL + NL.join(cards) + NL + '    </div>' + NL +
-                    f'    <p class="more-link"><a href="/blog/{c}/">All {len(in_cat(c))} posts in {escape(meta["name"])} →</a></p>' + NL +
+                    (f'    <p class="more-link"><a href="/blog/{c}/">All {len(in_cat(c))} posts in {escape(meta["name"])} →</a></p>' + NL if has_page(c) else '') +
                     '  </section>')
     html = re.sub(r"<!-- blog:start -->.*?<!-- blog:end -->", lambda m: "<!-- blog:start -->" + (NL + "  ").join(secs) + "<!-- blog:end -->", html, flags=re.S)
 if "<!-- myposts:start -->" in html:

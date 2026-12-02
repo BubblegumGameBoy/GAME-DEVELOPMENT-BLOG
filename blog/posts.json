@@ -16,6 +16,10 @@
   "behind": {
    "name": "Behind the games",
    "lede": "What went wrong while making my browser games, and what I did about it."
+  },
+  "crimson-desert": {
+   "name": "Crimson Desert",
+   "lede": "From my own PS5 save, written about the spots where I actually got stuck."
   }
  },
  "games": {
@@ -65,6 +69,10 @@
   },
   "village-in-the-shade": {
    "name": "Village in the Shade",
+   "own_game": false
+  },
+  "crimson-desert": {
+   "name": "Crimson Desert",
    "own_game": false
   }
  },
@@ -475,6 +483,16 @@
    "summary": "Story spoilers. What the towns, a note left by a trainer and one gym leader's name say about Pokopia's world.",
    "image": "/images/guides/pokopia/20260319103351.webp",
    "en": "2026-11-10"
+  },
+  {
+   "date": "2026-09-04",
+   "en": "2026-12-02",
+   "file": "2026-09-04-crimson-desert-wyvern-egg.html",
+   "game": "crimson-desert",
+   "image": "/images/guides/crimson-desert/20260904110723.webp",
+   "summary": "Breaking the rock with Focused Force Palm, the 18-second walk from the cave to the nest, hatching, feeding it to Lv.3, and why I keep two.",
+   "title": "Crimson Desert: Where to Find the Wyvern Egg, and the Way to the Nest",
+   "type": "guide"
   }
  ]
 }
